@@ -3,15 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kelola kontak CPK Messenger.">
+  <meta name="theme-color" content="#0f766e">
   <title>Kontak — CPK Messenger</title>
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"
+               fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-4-.9L3 21l1.9-4.7A8.4 8.4 0 1 1 21 11.5Z"/>
+          </svg>
+        </span>
         <span>CPK Messenger</span>
       </a>
 
@@ -28,9 +39,66 @@
     <section class="page-heading">
       <p class="eyebrow">Kontak</p>
       <h1>Daftar kontak</h1>
-      <p class="lead">Halaman ini akan menampilkan kontak Anda.</p>
+      <p class="lead">Simpan pengguna lain lewat nomor HP mereka.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Tambah kontak</h2>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="field">
+          <label for="phone">Nomor HP</label>
+          <input id="phone" name="phone" type="tel"
+                 inputmode="numeric" placeholder="08xxxxxxxxxx" required>
+        </div>
+
+        <div class="field">
+          <label for="alias">Alias (opsional)</label>
+          <input id="alias" name="alias" type="text"
+                 maxlength="100" placeholder="Misalnya: Siti">
+        </div>
+
+        <button class="button button-primary" type="submit">Tambah</button>
+      </form>
+
+      <p id="contact-status" class="status" role="status" hidden></p>
+    </section>
+
+    <section aria-labelledby="contact-list-title">
+      <div class="section-heading">
+        <h2 id="contact-list-title">Kontak tersimpan</h2>
+        <p id="contact-count" class="muted"></p>
+      </div>
+
+      <div id="contact-list" class="contact-list"></div>
+
+      <div id="contact-empty" class="empty-state" hidden>
+        <h3>Belum ada kontak</h3>
+        <p>Tambahkan kontak lewat nomor HP di atas.</p>
+      </div>
     </section>
   </main>
+
+  <template id="contact-template">
+    <article class="contact-card">
+      <span class="contact-avatar" data-avatar aria-hidden="true"></span>
+
+      <div class="contact-info">
+        <strong data-name></strong>
+        <span data-alias></span>
+        <span data-phone></span>
+      </div>
+
+      <div class="contact-actions">
+        <button class="button button-small button-ghost" type="button" data-edit>
+          Ubah
+        </button>
+        <button class="button button-small button-danger" type="button" data-delete>
+          Hapus
+        </button>
+      </div>
+    </article>
+  </template>
 
   <script type="module" src="js/pages/contacts.js"></script>
 </body>
