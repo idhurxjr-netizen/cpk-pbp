@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Profil CPK Messenger.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Profil — CPK Messenger</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="contacts.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"
+               fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-4-.9L3 21l1.9-4.7A8.4 8.4 0 1 1 21 11.5Z"/>
+          </svg>
+        </span>
+        <span>CPK Messenger</span>
+      </a>
+
+      <div class="header-actions">
+        <a class="button button-small button-ghost" href="contacts.html">Kontak</a>
+        <button class="button button-small button-ghost" id="logout" type="button">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="page-heading">
+      <p class="eyebrow">Profil</p>
+      <h1>Akun saya</h1>
+      <p class="lead">Kelola foto profil dan akunmu.</p>
+    </section>
+
+    <section class="profile-card">
+      <div class="profile-avatar">
+        <img id="avatar-image" alt="Foto profil" hidden>
+        <span id="avatar-initials" aria-hidden="true"></span>
+      </div>
+
+      <div class="profile-info">
+        <h2 data-profile-name>Memuat...</h2>
+        <p data-profile-email></p>
+        <p data-profile-phone></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Foto profil</h2>
+      <p class="muted">Hanya JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
+
+      <form id="avatar-form" class="form" enctype="multipart/form-data">
+        <div class="field">
+          <label for="avatar">Pilih gambar</label>
+          <input id="avatar" name="avatar" type="file"
+                 accept="image/jpeg,image/png,image/webp" required>
+        </div>
+
+        <p id="avatar-error" class="form-error" role="alert" hidden></p>
+        <p id="avatar-status" class="status" role="status" hidden></p>
+
+        <button class="button button-primary" type="submit">Unggah foto</button>
+      </form>
+    </section>
+
+    <section class="panel danger-panel">
+      <h2>Hapus akun</h2>
+      <p class="muted">Tindakan ini menghapus akun dan data terkait.</p>
+
+      <form id="delete-form" class="form">
+        <div class="field">
+          <label for="delete-password">Password</label>
+          <input id="delete-password" name="password" type="password"
+                 autocomplete="current-password" required>
+        </div>
+
+        <p id="delete-error" class="form-error" role="alert" hidden></p>
+
+        <button class="button button-danger" type="submit">Hapus akun</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/pages/profile.js"></script>
+</body>
+</html>

@@ -70,6 +70,18 @@ final class User
         return $this->findById($data['id']) ?? [];
     }
 
+    public function updateAvatar(string $id, ?string $path): void
+{
+    $stmt = $this->pdo->prepare(
+        'UPDATE users SET avatar_path = :avatar_path WHERE id = :id'
+    );
+
+    $stmt->execute([
+        'avatar_path' => $path,
+        'id' => $id,
+    ]);
+}
+
     public function delete(string $id): void
     {
         $stmt = $this->pdo->prepare('DELETE FROM users WHERE id = :id');

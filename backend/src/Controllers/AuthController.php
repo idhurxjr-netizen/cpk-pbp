@@ -142,6 +142,65 @@ final class AuthController
         Response::noContent();
     }
 
+    public function uploadAvatar(): void
+{
+    $user = Auth::user($this->pdo(), $this->config);
+    $file = $_FILES['avatar'] ?? null;
+
+    if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        Response::error('Pilih file gambar terlebih dahulu.', 400);
+    }
+
+    if (($file['size'] ?? 0) > 2 * 1024 * 1024) {
+        Response::error('Ukuran gambar maksimal 2 MB.', 413);
+    }
+
+    $tmp = $file['tmp_name'] ?? '';
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($tmp);
+
+    $allowed = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp',
+    ];
+
+    if (!isset($allowed[$mime]) || @getimagesize($tmp) === false) {
+        Response::error('File harus berupa gambar JPG, PNG, atau WEBP.', 415);
+    }
+
+    $extension = $allowed[$mime];
+    $filename = bin2hex(random_bytes(16)) . '.' . $extension;
+    $directory = __DIR__ . '/../../storage/uploads/avatars';
+
+    if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+        Response::error('Gagal menyiapkan folder upload.', 500);
+    }
+
+    if (!move_uploaded_file($tmp, $directory . '/' . $filename)) {
+        Response::error('Gagal menyimpan gambar.', 500);
+    }
+
+    $users = new User($this->pdo());
+    $oldAvatar = $user['avatar_path'] ?? null;
+
+    $users->updateAvatar($user['id'], $filename);
+
+    if (is_string($oldAvatar) && $oldAvatar !== '') {
+        $oldPath = $directory . '/' . basename($oldAvatar);
+
+        if (is_file($oldPath)) {
+            @unlink($oldPath);
+        }
+    }
+
+    Response::json([
+        'data' => [
+            'user' => $users->findById($user['id']),
+        ],
+    ]);
+}
+
     private function issueToken(array $user): string
     {
         $now = time();

@@ -19,3 +19,22 @@ export function me() {
     auth: true,
   });
 }
+
+export function uploadAvatar(file) {
+  const data = new FormData();
+  data.append('avatar', file);
+
+  return apiRequest('/me/avatar', {
+    method: 'POST',
+    auth: true,
+    body: data,
+  });
+}
+
+export function deleteAccount(password) {
+  return apiRequest('/me', {
+    method: 'DELETE',
+    auth: true,
+    body: { password },
+  });
+}
