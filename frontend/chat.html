@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ruang chat CPK Messenger.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Chat — CPK Messenger</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="contacts.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"
+               fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-4-.9L3 21l1.9-4.7A8.4 8.4 0 1 1 21 11.5Z"/>
+          </svg>
+        </span>
+        <span>CPK Messenger</span>
+      </a>
+
+      <div class="header-actions">
+        <span class="user-chip" data-user-name>Pengguna</span>
+        <button class="button button-small button-ghost" id="logout" type="button">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container chat-page">
+    <section class="chat-shell" aria-labelledby="chat-title">
+      <header class="chat-header">
+        <a class="chat-back" href="contacts.html" aria-label="Kembali ke kontak">
+          ←
+        </a>
+
+        <span class="avatar" data-chat-avatar aria-hidden="true"></span>
+
+        <div class="chat-contact">
+          <strong id="chat-title" data-chat-name>Memuat...</strong>
+          <span class="chat-status">Percakapan</span>
+        </div>
+      </header>
+
+      <div id="chat-messages" class="chat-messages"></div>
+
+      <p id="chat-error" class="form-error chat-error" role="alert" hidden></p>
+
+      <form id="chat-form" class="chat-composer" novalidate>
+        <label class="sr-only" for="chat-input">Tulis pesan</label>
+        <input id="chat-input" name="body" type="text"
+               maxlength="2000" placeholder="Tulis pesan..."
+               autocomplete="off" required>
+        <button class="button button-primary" type="submit">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <template id="message-template">
+    <div class="chat-bubble">
+      <p data-body></p>
+      <time data-time></time>
+    </div>
+  </template>
+
+  <script type="module" src="js/pages/chat.js"></script>
+</body>
+</html>

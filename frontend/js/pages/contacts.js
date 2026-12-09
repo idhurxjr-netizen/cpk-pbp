@@ -76,6 +76,9 @@ function render() {
       aliasElement.hidden = true;
     }
 
+    const chatLink = node.querySelector('[data-chat]');
+    chatLink.href = `chat.html?user=${encodeURIComponent(contact.user_id)}`;
+
     node.querySelector('[data-edit]').addEventListener('click', () => {
       editContact(contact);
     });
