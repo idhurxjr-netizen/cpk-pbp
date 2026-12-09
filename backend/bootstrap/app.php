@@ -9,6 +9,7 @@ require_once __DIR__ . '/../src/Lib/Response.php';
 require_once __DIR__ . '/../src/Lib/Router.php';
 require_once __DIR__ . '/../src/Lib/DB.php';
 require_once __DIR__ . '/../src/Models/User.php';
+require_once __DIR__ . '/../src/Models/Contact.php'; //tamba
 require_once __DIR__ . '/../src/Lib/Auth.php';
 
 $router = new Router();

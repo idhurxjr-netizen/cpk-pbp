@@ -27,19 +27,50 @@ final class Router
 
     private function add(string $method, string $path, callable $handler): void
     {
-        $this->routes[$method][$this->normalize($path)] = $handler;
+        $path = $this->normalize($path);
+        $segments = $path === '/' ? [] : explode('/', trim($path, '/'));
+        $patternSegments = [];
+        $paramNames = [];
+
+        foreach ($segments as $segment) {
+            if (preg_match('/^\{([A-Za-z_][A-Za-z0-9_]*)\}$/', $segment, $matches)) {
+                $paramNames[] = $matches[1];
+                $patternSegments[] = '([^/]+)';
+            } else {
+                $patternSegments[] = preg_quote($segment, '#');
+            }
+        }
+
+        $pattern = '#^/' . implode('/', $patternSegments) . '$#';
+
+        $this->routes[$method][] = [
+            'pattern' => $pattern,
+            'params' => $paramNames,
+            'handler' => $handler,
+        ];
     }
 
     public function dispatch(string $method, string $path): void
     {
         $path = $this->normalize($path);
-        $handler = $this->routes[$method][$path] ?? null;
 
-        if ($handler === null) {
-            Response::error('Endpoint tidak ditemukan.', 404);
+        foreach ($this->routes[$method] ?? [] as $route) {
+            if (!preg_match($route['pattern'], $path, $matches)) {
+                continue;
+            }
+
+            array_shift($matches);
+            $params = [];
+
+            foreach ($route['params'] as $index => $name) {
+                $params[$name] = urldecode($matches[$index] ?? '');
+            }
+
+            ($route['handler'])(...array_values($params));
+            return;
         }
 
-        $handler();
+        Response::error('Endpoint tidak ditemukan.', 404);
     }
 
     private function normalize(string $path): string
