@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../Controllers/HealthController.php';
 require_once __DIR__ . '/../Controllers/AuthController.php';
 require_once __DIR__ . '/../Controllers/ContactController.php';
+require_once __DIR__ . '/../Controllers/ChatController.php';
 
 $router->get('/api/health', [new HealthController($config), 'index']);
 
@@ -20,3 +21,10 @@ $router->get('/api/contacts', [$contacts, 'index']);
 $router->post('/api/contacts', [$contacts, 'store']);
 $router->put('/api/contacts/{id}', [$contacts, 'update']);
 $router->delete('/api/contacts/{id}', [$contacts, 'destroy']);
+
+$chat = new ChatController($config);
+
+$router->get('/api/conversations', [$chat, 'index']);
+$router->post('/api/conversations', [$chat, 'start']);
+$router->get('/api/conversations/{id}/messages', [$chat, 'messages']);
+$router->post('/api/conversations/{id}/messages', [$chat, 'send']);

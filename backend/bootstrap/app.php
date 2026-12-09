@@ -11,6 +11,8 @@ require_once __DIR__ . '/../src/Lib/DB.php';
 require_once __DIR__ . '/../src/Models/User.php';
 require_once __DIR__ . '/../src/Models/Contact.php'; //tamba
 require_once __DIR__ . '/../src/Lib/Auth.php';
+require_once __DIR__ . '/../src/Models/Conversation.php'; //
+require_once __DIR__ . '/../src/Models/Message.php'; //
 
 $router = new Router();
 
