@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Masuk ke CPK Messenger.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Masuk — CPK Messenger</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CPK Messenger, beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"
+               fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-4-.9L3 21l1.9-4.7A8.4 8.4 0 1 1 21 11.5Z"/>
+          </svg>
+        </span>
+        <span>CPK Messenger</span>
+      </a>
+
+      <a class="button button-small button-ghost" href="register.html">Daftar</a>
+    </div>
+  </header>
+
+  <main class="auth-main container">
+    <section class="auth-card" aria-labelledby="login-title">
+      <p class="eyebrow">Masuk</p>
+      <h1 id="login-title">Selamat datang kembali.</h1>
+      <p class="lead">Masuk untuk melanjutkan percakapan.</p>
+
+      <form id="login-form" class="form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email"
+                 autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password"
+                 autocomplete="current-password" required>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <button class="button button-primary button-block" type="submit">
+          Masuk
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Belum punya akun? <a href="register.html">Daftar</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>
